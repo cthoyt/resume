@@ -16,5 +16,10 @@ _clean:
 lint:
     uvx ruff format .
 
-build: _clean _clean-pdf
-    sh build.sh
+build: clean
+    uv run --script src/resumator/make_cv.py
+    pdflatex -interaction=nonstopmode cv.tex
+    pdflatex -interaction=nonstopmode main.tex
+    pdflatex -interaction=nonstopmode funding.tex
+    pdflatex -interaction=nonstopmode publications.tex
+    just _clean
